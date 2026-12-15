@@ -6,10 +6,10 @@
   --latar: #f2f8fa;
   --kertas: #ffffff;
   --tinta: #0c2a3d;
-  --pudar: #547083;
+  --pudar: #548358;
   --garis: #cfe0e8;
-  --biru: #0b4f7a;
-  --air: #19a7ce;
+  --biru: #0b7a12;
+  --air: #19ce28;
   --oranye: #f28c1b;
   --merah: #b3261e;
 }
@@ -85,7 +85,7 @@ a {
   padding: 8px 12px;
   border-radius: 4px;
 
-  color: #d3eaf6;
+  color: #fbfbfb;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -179,8 +179,8 @@ h2 {
   background: linear-gradient(
     90deg,
     rgba(8, 70, 11, 0.92) 0%,
-    rgba(8, 45, 70, 0.78) 55%,
-    rgba(8, 45, 70, 0.35) 100%
+    rgba(22, 70, 8, 0.78) 55%,
+    rgba(70, 8, 8, 0.35) 100%
   );
 
   color: #ffffff;
@@ -324,7 +324,7 @@ td small {
 }
 
 .btn:hover {
-  background: #083c5e;
+  background: #053c17;
 }
 
 .btn.kecil {
@@ -515,9 +515,14 @@ tbody tr:hover {
 .form {
   max-width: 600px;
   padding: 24px;
-
+  
   background: var(--kertas);
   border: 1px solid var(--garis);
+  margin: 0 auto;
+}
+
+.wrap > h1 { 
+  text-align: center; 
 }
 
 .kecil-form {
