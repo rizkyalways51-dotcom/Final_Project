@@ -1,0 +1,933 @@
+
+/* =====================================================
+   1. VARIABEL WARNA
+===================================================== */
+:root {
+  --latar: #f2f8fa;
+  --kertas: #ffffff;
+  --tinta: #0c2a3d;
+  --pudar: #547083;
+  --garis: #cfe0e8;
+  --biru: #0b4f7a;
+  --air: #19a7ce;
+  --oranye: #f28c1b;
+  --merah: #b3261e;
+}
+
+/* =====================================================
+   2. RESET DAN DASAR
+===================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--tinta);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--biru);
+}
+
+:focus-visible {
+  outline: 3px solid var(--oranye);
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   3. HEADER DAN NAVIGASI
+===================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 10px 24px;
+  background: var(--biru);
+  border-bottom: 4px solid var(--air);
+}
+
+.brand {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 4px;
+}
+
+.topbar nav a {
+  padding: 8px 12px;
+  border-radius: 4px;
+
+  color: #d3eaf6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar nav a:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.topbar nav a.aktif {
+  background: var(--oranye);
+  color: #1b1b1b;
+  font-weight: 600;
+}
+
+/* Tombol Hamburger */
+.menu-tombol {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-tombol span {
+  display: block;
+  width: 22px;
+  height: 2px;
+
+  background: #fff;
+  border-radius: 1px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.topbar.buka .menu-tombol span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.topbar.buka .menu-tombol span:nth-child(2) {
+  opacity: 0;
+}
+
+.topbar.buka .menu-tombol span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =====================================================
+   4. CONTAINER DAN JUDUL
+===================================================== */
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 32px 0 10px;
+  font-size: 1.15rem;
+}
+
+/* =====================================================
+   5. BERANDA / HERO
+===================================================== */
+.hero {
+  margin-bottom: 24px;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+}
+
+.hero-isi {
+  padding: 56px 32px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(8, 70, 11, 0.92) 0%,
+    rgba(8, 45, 70, 0.78) 55%,
+    rgba(8, 45, 70, 0.35) 100%
+  );
+
+  color: #ffffff;
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-size: clamp(1.8rem, 5.5vw, 3rem);
+}
+
+.hero p {
+  max-width: 46ch;
+  margin: 0 0 22px;
+  color: #f8f4e1;
+}
+
+.hero .btn {
+  margin-bottom: 8px;
+}
+
+/* Ringkasan */
+.ringkas {
+  display: flex;
+  flex-wrap: wrap;
+
+  background: var(--kertas);
+  border: 2px solid var(--biru);
+}
+
+.ringkas div {
+  flex: 1 1 200px;
+  padding: 16px 20px;
+
+  color: var(--pudar);
+  border-right: 1px solid var(--garis);
+}
+
+.ringkas div:last-child {
+  border-right: 0;
+}
+
+.angka {
+  display: block;
+  color: var(--tinta);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* Kartu */
+.kartu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.kartu {
+  padding: 12px;
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  text-align: center;
+}
+
+.kartu-gbr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 110px;
+  margin-bottom: 8px;
+}
+
+.kartu-gbr img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.kartu h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.kartu p {
+  margin: 2px 0 0;
+  color: var(--biru);
+  font-weight: 700;
+}
+
+.kartu small,
+td small {
+  color: var(--pudar);
+  font-weight: 400;
+}
+
+.lain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lain li {
+  padding: 8px 14px;
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+}
+
+.lain small {
+  margin-left: 6px;
+  color: var(--pudar);
+}
+
+.tanpa-foto {
+  color: var(--pudar);
+  font-size: 0.85rem;
+}
+
+/* =====================================================
+   6. TOMBOL
+===================================================== */
+.btn {
+  display: inline-block;
+
+  margin-right: 6px;
+  padding: 10px 18px;
+
+  background: var(--biru);
+  border: 2px solid var(--biru);
+  border-radius: 4px;
+
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #083c5e;
+}
+
+.btn.kecil {
+  margin: 0;
+  padding: 9px 16px;
+}
+
+.btn.oranye {
+  background: var(--oranye);
+  border-color: var(--oranye);
+  color: #1b1b1b;
+}
+
+.btn.oranye:hover {
+  background: #d97a10;
+}
+
+.btn.putih {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn.putih:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn.batal {
+  background: transparent;
+  border-color: var(--garis);
+  color: var(--tinta);
+}
+
+/* =====================================================
+   7. INPUT DAN PENCARIAN
+===================================================== */
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="date"],
+input[type="password"],
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+
+  background: var(--kertas);
+  border: 1px solid var(--pudar);
+  border-radius: 4px;
+
+  color: var(--tinta);
+  font: inherit;
+  font-size: 1rem;
+}
+
+input.salah,
+select.salah {
+  background: #fdf0ef;
+  border-color: var(--merah);
+}
+
+.baris-judul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 12px;
+}
+
+.baris-judul h1 {
+  margin: 0;
+}
+
+.cari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cari input {
+  flex: 1 1 220px;
+  width: auto;
+}
+
+.cari select {
+  flex: 0 1 auto;
+  width: auto;
+}
+
+.catatan {
+  max-width: 62ch;
+  margin: 0 0 16px;
+  color: var(--pudar);
+}
+
+/* =====================================================
+   8. TABEL
+===================================================== */
+.tabel-wrap {
+  overflow-x: auto;
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--garis);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #e0eff6;
+  font-size: 0.9rem;
+}
+
+tbody tr:hover {
+  background: #f6fbfd;
+}
+
+.kanan {
+  text-align: right;
+}
+
+.aksi a {
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.aksi a.hapus {
+  color: var(--merah);
+}
+
+/* Thumbnail */
+.thumb {
+  width: 90px;
+}
+
+.thumb img {
+  display: block;
+  width: 70px;
+  height: 48px;
+
+  background: #fff;
+  object-fit: contain;
+}
+
+/* =====================================================
+   9. STATUS PENCUCIAN
+===================================================== */
+.status {
+  display: inline-block;
+  padding: 1px 10px;
+
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status.antri {
+  background: #fde8cc;
+  color: #7a4300;
+}
+
+.status.dicuci {
+  background: #d3eefa;
+  color: #07506f;
+}
+
+.status.selesai {
+  background: #d5f0e0;
+  color: #145c39;
+}
+
+/* =====================================================
+   10. FORM
+===================================================== */
+.form {
+  max-width: 600px;
+  padding: 24px;
+
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+}
+
+.kecil-form {
+  max-width: 380px;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.form label input,
+.form label select {
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.form input[type="file"] {
+  max-width: 100%;
+  margin-top: 5px;
+  padding: 8px 0;
+  font-weight: 400;
+}
+
+.form label.centang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.form label.centang input {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.dua-kolom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.tombol {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.total-box {
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  background: #e0eff6;
+}
+
+.total-box strong {
+  font-size: 1.2rem;
+}
+
+.foto-sekarang {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 6px 0;
+  color: var(--pudar);
+  font-weight: 400;
+}
+
+.foto-sekarang img {
+  width: 90px;
+  height: 60px;
+
+  background: #fff;
+  border: 1px solid var(--garis);
+  object-fit: contain;
+}
+
+/* =====================================================
+   11. NOTIFIKASI DAN FOOTER
+===================================================== */
+.notif {
+  margin-bottom: 20px;
+  padding: 11px 16px;
+
+  background: #d3eefa;
+  border-left: 5px solid var(--air);
+}
+
+.notif.galat {
+  background: #fbe4e2;
+  border-left-color: var(--merah);
+}
+
+.kosong {
+  padding: 20px;
+  background: var(--kertas);
+  border: 1px dashed var(--pudar);
+  color: var(--pudar);
+}
+
+.foot {
+  padding: 24px 20px;
+
+  border-top: 1px solid var(--garis);
+  color: var(--pudar);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* =====================================================
+   12. CEK STATUS AMBAL
+===================================================== */
+.cek {
+  margin: 28px 0 8px;
+  padding: 8px 20px 20px;
+
+  background: var(--kertas);
+  border: 1px solid var(--garis);
+  border-left: 5px solid var(--oranye);
+
+  scroll-margin-top: 80px;
+}
+
+.cek h2 {
+  margin-top: 12px;
+}
+
+.hasil-cek {
+  padding: 16px;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+}
+
+.hasil-judul {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.hasil-meta {
+  margin: 2px 0 0;
+  color: var(--pudar);
+}
+
+.hasil-ket {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+/* Tahapan Status */
+.tahap {
+  display: flex;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tahap li {
+  flex: 1;
+  padding: 10px 6px;
+
+  background: #dfe9ed;
+  border-right: 2px solid var(--latar);
+
+  color: var(--pudar);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.tahap li:last-child {
+  border-right: 0;
+}
+
+.tahap li.lewat {
+  background: #bfe3d0;
+  color: #145c39;
+}
+
+.tahap li.kini {
+  background: var(--biru);
+  color: #fff;
+  font-weight: 700;
+}
+
+.tahap li.kini.akhir {
+  background: #1e7d4f;
+}
+
+/* =====================================================
+   13. RESPONSIVE TABLET DAN HP
+===================================================== */
+@media (max-width: 720px) {
+
+  .topbar {
+    padding: 8px 14px;
+  }
+
+  .js .menu-tombol {
+    display: flex;
+  }
+
+  .js .topbar nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    flex-direction: column;
+    gap: 2px;
+
+    padding: 8px 14px 14px;
+
+    background: var(--biru);
+    border-bottom: 4px solid var(--air);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .js .topbar.buka nav {
+    display: flex;
+  }
+
+  .js .topbar nav a {
+    padding: 13px 14px;
+    font-size: 1.05rem;
+  }
+
+  .topbar:not(.js) nav {
+    flex-wrap: wrap;
+  }
+
+  .wrap {
+    padding: 20px 14px 40px;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+  }
+
+  .hero-isi {
+    padding: 36px 20px;
+  }
+
+  /* Tabel menjadi kartu */
+  .tabel-wrap {
+    overflow: visible;
+    background: none;
+    border: 0;
+  }
+
+  table.responsif,
+  table.responsif tbody {
+    display: block;
+    min-width: 0;
+  }
+
+  table.responsif thead {
+    display: none;
+  }
+
+  table.responsif tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 6px 0;
+
+    background: var(--kertas);
+    border: 1px solid var(--garis);
+  }
+
+  table.responsif tbody tr:hover {
+    background: var(--kertas);
+  }
+
+  table.responsif td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 7px 14px;
+    border: 0;
+    text-align: right;
+  }
+
+  table.responsif td::before {
+    flex: none;
+    content: attr(data-label);
+
+    color: var(--pudar);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  table.responsif td.thumb {
+    width: auto;
+    justify-content: center;
+  }
+
+  table.responsif td.thumb::before {
+    display: none;
+  }
+
+  table.responsif td.thumb img {
+    width: 120px;
+    height: 80px;
+  }
+
+  table.responsif td.aksi {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px 4px;
+
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--garis);
+  }
+
+  table.responsif td.aksi::before {
+    display: none;
+  }
+
+  table.responsif td.aksi a {
+    margin: 0;
+    padding: 8px 10px;
+
+    background: #e8f3f8;
+    border-radius: 4px;
+
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  table.responsif td.aksi a.hapus {
+    background: #fbe4e2;
+  }
+}
+
+/* =====================================================
+   14. RESPONSIVE HP KECIL
+===================================================== */
+@media (max-width: 560px) {
+
+  .dua-kolom {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form {
+    padding: 18px 16px;
+  }
+
+  .tombol .btn {
+    flex: 1;
+    margin: 0;
+  }
+
+  .ringkas div {
+    flex-basis: 100%;
+    border-right: 0;
+    border-bottom: 1px solid var(--garis);
+  }
+
+  .ringkas div:last-child {
+    border-bottom: 0;
+  }
+
+  .kartu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .kartu-gbr {
+    height: 90px;
+  }
+
+  .baris-judul .btn {
+    width: 100%;
+    margin: 0;
+  }
+
+  .cari select,
+  .cari .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero .btn {
+    display: block;
+    margin-right: 0;
+  }
+
+  .cek {
+    padding: 4px 14px 16px;
+  }
+
+  .tahap li {
+    padding: 10px 3px;
+    font-size: 0.82rem;
+  }
+}
+
+/* =====================================================
+   15. AKSESIBILITAS
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
